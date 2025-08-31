@@ -1,8 +1,16 @@
 import { useAuth } from "../hooks/auth";
+import { useRelationships } from "../hooks/relationships";
 
 export default function Home() {
   const { user } = useAuth();
   if (!user) return null;
+
+  const { inviteFriend } = useRelationships();
+
+  const [friendsUsername, setFriendsUsername] = []; 
+  const handleInviteFriend = (e: SubmitEvent) => {
+
+  }
 
   return (
     <>
@@ -12,7 +20,9 @@ export default function Home() {
       <br />
       <label>Invite a friend to chat</label>
       <br />
-      <input type="text" placeholder="Friend's username" />
+      <form onSubmit={handleInviteFriend}>
+        <input type="text" placeholder="Friend's username" />
+      </form>
     </>
   )
 }
